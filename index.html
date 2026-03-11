@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Grading System</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f9;
+padding:20px;
+}
+
+.container{
+width:800px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+}
+
+input, select{
+padding:8px;
+margin:5px;
+}
+
+button{
+padding:8px 12px;
+margin:5px;
+cursor:pointer;
+background:#007bff;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th, td{
+border:1px solid #ddd;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#007bff;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Grading System</h1>
+
+<label>Student Name:</label>
+<input type="text" id="name">
+
+<label>Section:</label>
+<input type="text" id="section">
+
+<h3>Subjects</h3>
+
+<select id="subject">
+<option>IAS 302</option>
+<option>SA301</option>
+<option>SIA 302</option>
+<option>IT ELECT 3</option>
+<option>IT ELECT 4</option>
+<option>CAP 301</option>
+</select>
+
+<input type="number" id="grade" placeholder="Enter Grade">
+
+<button onclick="addSubject()">Add Subject</button>
+
+<table id="gradeTable">
+<thead>
+<tr>
+<th>Subject</th>
+<th>Grade</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+
+<h3>Total Average: <span id="average">0</span></h3>
+
+<button onclick="saveRecord()">Save Record</button>
+<button onclick="viewGrades()">View Grades</button>
+
+<h2>Saved Records</h2>
+
+<table id="recordTable">
+<thead>
+<tr>
+<th>Name</th>
+<th>Section</th>
+<th>Average</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+
+</div>
+
+<script>
+
+let grades = [];
+
+function addSubject(){
+
+let subject = document.getElementById("subject").value;
+let grade = document.getElementById("grade").value;
+
+if(grade==""){
+alert("Enter grade");
+return;
+}
+
+grades.push(parseFloat(grade));
+
+let table = document.getElementById("gradeTable").getElementsByTagName("tbody")[0];
+
+let row = table.insertRow();
+
+row.insertCell(0).innerHTML = subject;
+row.insertCell(1).innerHTML = grade;
+row.insertCell(2).innerHTML = "<button onclick='deleteRow(this)'>Delete</button>";
+
+calculateAverage();
+
+}
+
+function deleteRow(btn){
+
+let row = btn.parentNode.parentNode;
+let grade = row.cells[1].innerHTML;
+
+grades.splice(grades.indexOf(parseFloat(grade)),1);
+
+row.remove();
+
+calculateAverage();
+
+}
+
+function calculateAverage(){
+
+let total = 0;
+
+for(let i=0;i<grades.length;i++){
+total += grades[i];
+}
+
+let avg = grades.length ? (total / grades.length).toFixed(2) : 0;
+
+document.getElementById("average").innerText = avg;
+
+}
+
+function saveRecord(){
+
+let name = document.getElementById("name").value;
+let section = document.getElementById("section").value;
+let avg = document.getElementById("average").innerText;
+
+if(name=="" || section==""){
+alert("Enter student info");
+return;
+}
+
+let table = document.getElementById("recordTable").getElementsByTagName("tbody")[0];
+
+let row = table.insertRow();
+
+row.insertCell(0).innerHTML = name;
+row.insertCell(1).innerHTML = section;
+row.insertCell(2).innerHTML = avg;
+row.insertCell(3).innerHTML = "<button onclick='deleteRecord(this)'>Delete</button>";
+
+}
+
+function deleteRecord(btn){
+
+let row = btn.parentNode.parentNode;
+row.remove();
+
+}
+
+function viewGrades(){
+
+alert("Grades are displayed in the subject table above.");
+
+}
+
+</script>
+
+</body>
+</html>
